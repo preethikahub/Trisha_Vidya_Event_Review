@@ -1,0 +1,26 @@
+CREATE DATABASE IF NOT EXISTS ganesh_chaturthi_feedback
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+USE ganesh_chaturthi_feedback;
+
+DROP TABLE IF EXISTS feedback;
+
+CREATE TABLE feedback (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_type ENUM('Student','Staff','Non-Teaching Staff') NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    course VARCHAR(100) DEFAULT NULL,
+    section VARCHAR(20) DEFAULT NULL,
+    q1 TINYINT NOT NULL,
+    q2 TINYINT NOT NULL,
+    q3 TINYINT NOT NULL,
+    q4 TINYINT NOT NULL,
+    q5 TINYINT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CHECK (q1 BETWEEN 1 AND 5),
+    CHECK (q2 BETWEEN 1 AND 5),
+    CHECK (q3 BETWEEN 1 AND 5),
+    CHECK (q4 BETWEEN 1 AND 5),
+    CHECK (q5 BETWEEN 1 AND 5)
+);

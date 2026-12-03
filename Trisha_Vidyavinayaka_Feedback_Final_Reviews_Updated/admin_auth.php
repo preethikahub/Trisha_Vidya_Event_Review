@@ -1,0 +1,1 @@
+<?php session_start(); $u=$_POST['username']??''; $p=$_POST['password']??''; if($u==='admin' && $p==='admin123'){ $_SESSION['admin']=true; header('Location: admin.php'); exit; } $_SESSION['admin_error']='Invalid username or password.'; header('Location: admin_login.php'); exit; ?>
